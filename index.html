@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wowcare Salon by Reena Naik</title>
+    
+    <!-- Tailwind CSS for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts for Elegant Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 font-sans text-neutral-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-2xl text-rose-500"></i>
+                    <span class="text-2xl font-serif font-bold text-neutral-900 tracking-wide">
+                        Wow<span class="text-rose-500 font-light">care</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-neutral-600 hover:text-rose-500 transition-colors font-medium">Home</a>
+                    <a href="#about" class="text-neutral-600 hover:text-rose-500 transition-colors font-medium">Meet the Owner</a>
+                    <a href="#services" class="text-neutral-600 hover:text-rose-500 transition-colors font-medium">Services</a>
+                    <a href="#contact" class="text-neutral-600 hover:text-rose-500 transition-colors font-medium">Contact</a>
+                    <a href="#contact" class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md shadow-rose-200">
+                        Book Appointment
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMenu()" class="text-neutral-600 hover:text-rose-500 focus:outline-none text-2xl">
+                        <i id="menu-icon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-100 px-4 pt-2 pb-4 space-y-1 shadow-lg absolute w-full">
+            <a href="#home" onclick="toggleMenu()" class="block px-3 py-2 text-base font-medium text-neutral-700 hover:text-rose-500 hover:bg-rose-50 rounded-md">Home</a>
+            <a href="#about" onclick="toggleMenu()" class="block px-3 py-2 text-base font-medium text-neutral-700 hover:text-rose-500 hover:bg-rose-50 rounded-md">Meet the Owner</a>
+            <a href="#services" onclick="toggleMenu()" class="block px-3 py-2 text-base font-medium text-neutral-700 hover:text-rose-500 hover:bg-rose-50 rounded-md">Services</a>
+            <a href="#contact" onclick="toggleMenu()" class="block px-3 py-2 text-base font-medium text-neutral-700 hover:text-rose-500 hover:bg-rose-50 rounded-md">Contact</a>
+            <a href="#contact" onclick="toggleMenu()" class="block text-center mt-4 bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-full font-medium transition-all">
+                Book Appointment
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-rose-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-rose-500 font-semibold tracking-wider uppercase text-sm mb-4 block">
+                    Welcome to Arsikere's Premier Salon
+                </span>
+                <h1 class="text-5xl md:text-6xl font-serif font-bold text-neutral-900 mb-6 leading-tight">
+                    Enhance Your <br/>
+                    <span class="text-rose-500 italic">Natural Beauty</span>
+                </h1>
+                <p class="text-lg text-neutral-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    Step into a world of luxury and elegance. We specialize in stunning bridal transformations, glamorous party looks, and personalized beauty treatments that make you shine from the inside out.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contact" class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-4 rounded-full font-medium text-lg transition-all shadow-lg shadow-rose-200 flex items-center justify-center gap-2">
+                        Book Your Session <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="#services" class="bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-200 px-8 py-4 rounded-full font-medium text-lg transition-all shadow-sm flex items-center justify-center">
+                        View Services
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative background elements -->
+        <div class="absolute top-20 left-0 w-64 h-64 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-40 right-0 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+    </section>
+
+    <!-- Meet the Owner Section (Centered layout, no photo) -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                
+                <h3 class="text-rose-500 font-semibold tracking-wider uppercase text-sm mb-3 block">
+                    Lead Artist & Founder
+                </h3>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-neutral-900 mb-6">
+                    Meet <span class="text-rose-500">Reena Naik</span>
+                </h2>
+                
+                <div class="w-24 h-1 bg-rose-200 mx-auto mb-8 rounded-full"></div>
+                
+                <h4 class="text-xl md:text-2xl font-medium text-neutral-800 mb-6">
+                    Passionate about bringing out your inner glow.
+                </h4>
+                
+                <p class="text-neutral-600 mb-6 leading-relaxed text-lg md:text-center text-left">
+                    Welcome to Wowcare! I am Reena, and I believe that makeup is not just about changing how you look, but enhancing who you already are. With a deep love for rich cultural traditions and modern aesthetics, I specialize in creating timeless looks for your most cherished moments.
+                </p>
+                <p class="text-neutral-600 mb-12 leading-relaxed text-lg md:text-center text-left">
+                    Whether you're getting ready for your big wedding day, a festive family gathering, or a glamorous evening out, my team and I are dedicated to making you feel comfortable, radiant, and absolutely beautiful. Your smile when you look in the mirror is our greatest reward.
+                </p>
+                
+                <div class="flex flex-row justify-center gap-12 md:gap-24 mb-10">
+                    <div>
+                        <h4 class="font-bold text-4xl text-rose-500 mb-2">500+</h4>
+                        <p class="text-sm text-neutral-500 font-medium uppercase tracking-wide">Happy Brides</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-4xl text-rose-500 mb-2">100%</h4>
+                        <p class="text-sm text-neutral-500 font-medium uppercase tracking-wide">Satisfaction</p>
+                    </div>
+                </div>
+                
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Signature_of_John_Hancock.svg" alt="Signature" class="h-14 opacity-40 mx-auto" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-rose-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold text-neutral-900 mb-4">Our Premium <span class="text-rose-500">Services</span></h2>
+                <p class="text-neutral-600 max-w-2xl mx-auto">Discover our range of professional beauty services tailored to make you look and feel extraordinary.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Bridal Makeup -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-neutral-100 group">
+                    <div class="bg-rose-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-heart text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-neutral-900 mb-3">Bridal Makeup</h3>
+                    <p class="text-neutral-600 mb-6 leading-relaxed min-h-[80px]">
+                        Complete bridal packages including pre-wedding skin prep, traditional and contemporary bridal looks.
+                    </p>
+                    <div class="pt-4 border-t border-neutral-100 flex justify-between items-center">
+                        <span class="font-semibold text-rose-500">Starts at ₹15,000</span>
+                        <button class="text-neutral-400 hover:text-rose-500 transition-colors">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Party Makeup -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-neutral-100 group">
+                    <div class="bg-rose-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-neutral-900 mb-3">Party & Festive Makeup</h3>
+                    <p class="text-neutral-600 mb-6 leading-relaxed min-h-[80px]">
+                        Stand out at any event with our flawless, long-lasting party makeup customized to your outfit.
+                    </p>
+                    <div class="pt-4 border-t border-neutral-100 flex justify-between items-center">
+                        <span class="font-semibold text-rose-500">Starts at ₹3,500</span>
+                        <button class="text-neutral-400 hover:text-rose-500 transition-colors">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hair Styling -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-neutral-100 group">
+                    <div class="bg-rose-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-scissors text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-neutral-900 mb-3">Hair Styling</h3>
+                    <p class="text-neutral-600 mb-6 leading-relaxed min-h-[80px]">
+                        From elegant updos to glamorous waves, our experts create the perfect hairstyle for your occasion.
+                    </p>
+                    <div class="pt-4 border-t border-neutral-100 flex justify-between items-center">
+                        <span class="font-semibold text-rose-500">Starts at ₹1,500</span>
+                        <button class="text-neutral-400 hover:text-rose-500 transition-colors">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-neutral-900 text-neutral-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 lg:gap-24">
+                
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-rose-400"></i>
+                        <span class="text-2xl font-serif font-bold text-white tracking-wide">
+                            Wow<span class="text-rose-400 font-light">care</span>
+                        </span>
+                    </div>
+                    <p class="mb-6 leading-relaxed">
+                        Your premier destination for professional makeup and hair styling. Bringing out your natural radiance for every special occasion.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-rose-500 transition-colors text-white">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-rose-500 transition-colors text-white">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-rose-400"></i>
+                            <span>Shashi priya nilaya, Behind Court, Mini Vidhan soudha extension Shrinagar, Arsikere</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fa-solid fa-phone text-rose-400"></i>
+                            <span>+91 9886263198</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fa-regular fa-clock text-rose-400"></i>
+                            <span>Mon - Sun: 10:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-rose-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-rose-400 transition-colors">About Reena Naik</a></li>
+                        <li><a href="#services" class="hover:text-rose-400 transition-colors">Bridal Services</a></li>
+                        <li><a href="#services" class="hover:text-rose-400 transition-colors">Party Makeup</a></li>
+                        <li><a href="#contact" class="hover:text-rose-400 transition-colors">Book an Appointment</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-neutral-800 mt-16 pt-8 text-center text-sm">
+                <p>&copy; 2026 Wowcare Salon by Reena Naik. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            menu.classList.toggle('hidden');
+            
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+    </script>
+</body>
+</html>
